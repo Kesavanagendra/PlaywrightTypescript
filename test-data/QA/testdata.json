@@ -1,0 +1,15 @@
+{
+    "_comments": {
+        "TestDataSet1": "Login test data",
+        "TestDataSet2": "Login1 test data"
+    },
+    "TestDataSet1":{
+        "Skill1" : "Cypress by Testers Talk",
+        "Skill2" : "Playwright by Testers Talk"
+    },
+
+    "TestDataSet2":{
+        "Skill1" : "JavaScript by Testers Talk",
+        "Skill2" : "API Testing by Testers Talk"
+    }
+}

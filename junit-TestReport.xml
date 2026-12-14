@@ -1,0 +1,37 @@
+<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="0" time="10.803265999999999">
+<testsuite name="Handling_Alerts.spec.ts" timestamp="2026-02-20T11:08:20.613Z" hostname="Google Chrome" tests="3" failures="0" skipped="0" time="7.103" errors="0">
+<testcase name="Handling Alerts pop-up" classname="Handling_Alerts.spec.ts" time="2.716">
+<system-out>
+<![CDATA[=======Dialog type is alert=======
+popup info:- Sample alert
+
+[[ATTACHMENT|test-results\Handling_Alerts-Handling-Alerts-pop-up-Google-Chrome\test-finished-1.png]]
+
+[[ATTACHMENT|test-results\Handling_Alerts-Handling-Alerts-pop-up-Google-Chrome\trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Handling confirm pop-up" classname="Handling_Alerts.spec.ts" time="2.18">
+<system-out>
+<![CDATA[=======Dialog type is confirm=======
+popup info:- Are you sure?
+
+[[ATTACHMENT|test-results\Handling_Alerts-Handling-confirm-pop-up-Google-Chrome\test-finished-1.png]]
+
+[[ATTACHMENT|test-results\Handling_Alerts-Handling-confirm-pop-up-Google-Chrome\trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Handling prompts pop-up" classname="Handling_Alerts.spec.ts" time="2.207">
+<system-out>
+<![CDATA[=======Dialog type is prompt=======
+popup info:- What is your tool of choice?
+
+[[ATTACHMENT|test-results\Handling_Alerts-Handling-prompts-pop-up-Google-Chrome\test-finished-1.png]]
+
+[[ATTACHMENT|test-results\Handling_Alerts-Handling-prompts-pop-up-Google-Chrome\trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

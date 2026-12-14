@@ -1,0 +1,2 @@
+=======Dialog type is alert=======
+popup info:- Sample alert
