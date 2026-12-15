@@ -24,9 +24,9 @@ export default defineConfig({
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: 'html',
  reporter: [
-            ['html'],
-            ['list'],
-            ['dot'],
+           // ['html'],
+           // ['list'],
+           //  ['dot'],
             ['json' , {outputFile : 'JSON-TestReport.json'}],
             ['junit' , {outputFile : 'junit-TestReport.xml'}],
             ['allure-playwright'],
