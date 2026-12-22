@@ -16,7 +16,9 @@ Pipeline Stages:
 
 pipeline {
 
-  agent any
+  agent {
+    label 'Playwright_Agent'
+  }
 
   tools {
     git 'Default'
