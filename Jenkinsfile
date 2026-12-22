@@ -77,14 +77,14 @@ pipeline {
   }
   post {
     always {
-      archiveArtifacts artifacts: 'reports/**,custom-report/**,allure-results/**', allowEmptyArchive: true
-      junit testResults: 'reports/results.xml', allowEmptyResults: true
+      archiveArtifacts artifacts: 'playwright-report/**,custom-report/**,allure-results/**', allowEmptyArchive: true
+      junit testResults: 'junit-TestReport.xml', allowEmptyResults: true
       allure includeProperties: false, results: [[path: 'allure-results']]
       publishHTML([
         allowMissing: true,
         alwaysLinkToLastBuild: true,
         keepAll: true,
-        reportDir: 'reports',
+        reportDir: 'playwright-report/',
         reportFiles: 'index.html',
         reportName: 'Playwright HTML Report'
       ])
