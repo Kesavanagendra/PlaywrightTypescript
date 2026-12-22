@@ -26,12 +26,12 @@ pipeline {
   parameters {
     choice(
       name: 'TEST_SUITE',
-      choices: ['test:Smoke testing', 'test:Regression testing', 'test:(?=.*@Smoke testing)(?=.*Regression testing)', 'test:E2E'],
+      choices: ['smoke', 'regression', 'smoke-regression', 'E2E'],
       description: 'Select the test suite to run'
     )
     choice(
       name: 'BROWSER',
-      choices: ['chromium', 'firefox', 'webkit'],
+      choices: ['Google Chrome', 'firefox', 'webkit'],
       description: 'Select the browser for tests'
     )
     choice(
