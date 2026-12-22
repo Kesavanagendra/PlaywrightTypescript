@@ -31,7 +31,7 @@ pipeline {
     )
     choice(
       name: 'BROWSER',
-      choices: ['Google Chrome', 'firefox', 'webkit'],
+      choices: ['GoogleChrome', 'firefox', 'webkit'],
       description: 'Select the browser for tests'
     )
     choice(
