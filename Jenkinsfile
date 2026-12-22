@@ -31,7 +31,7 @@ pipeline {
     )
     choice(
       name: 'BROWSER',
-      choices: ['GoogleChrome', 'firefox', 'webkit'],
+      choices: ['Google Chrome', 'firefox', 'webkit'],
       description: 'Select the browser for tests'
     )
     choice(
@@ -66,7 +66,7 @@ pipeline {
       steps {
         script {
           def suite = params.TEST_SUITE
-          def browserFlag = "--project=${params.BROWSER}"
+          def browserFlag = "--project=\"${params.BROWSER}\""
           def modeFlag = params.MODE == 'headed' ? '--headed' : ''
           powershell "npm run ${suite} -- ${browserFlag} ${modeFlag}"
         }
