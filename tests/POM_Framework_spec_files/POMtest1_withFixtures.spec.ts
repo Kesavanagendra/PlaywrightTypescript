@@ -1,4 +1,4 @@
-import { test } from '../../src/POM_FrameworkWithFixtures/fixtures/Testfixture_POMtest1.ts';
+import { test } from '../../src/POM_FrameworkWithFixtures/fixtures/Testfixture_POMtest1';
 
 
 test('Page object model', async ({ page, homeobj1, resultobj1, playobj1 }) => {

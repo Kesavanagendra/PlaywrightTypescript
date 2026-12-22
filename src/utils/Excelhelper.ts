@@ -1,4 +1,4 @@
-/*import fs from 'fs';
+import fs from 'fs';
 import * as Excel from 'xlsx';
 
 interface TestRecord {
@@ -26,4 +26,4 @@ export function readExcelFile(filePath : string){
         Skill2 : column[1]
     }))
     return records;
-}*/
+}

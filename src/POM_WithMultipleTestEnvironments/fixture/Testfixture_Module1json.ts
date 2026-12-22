@@ -1,10 +1,10 @@
 import {test as base} from '@playwright/test'
-import { Homepage } from '../../POM_WithMultipleTestEnvironments/pages/Homepage.ts';
-import { Resultspage } from '../../POM_WithMultipleTestEnvironments/pages/Resultspage.ts';
-import { Playlistpage } from '../../POM_WithMultipleTestEnvironments/pages/Playlistpage.ts';
+import { Homepage } from '../../POM_WithMultipleTestEnvironments/pages/Homepage';
+import { Resultspage } from '../../POM_WithMultipleTestEnvironments/pages/Resultspage';
+import { Playlistpage } from '../../POM_WithMultipleTestEnvironments/pages/Playlistpage';
 
-import { loadTestData } from '../../POM_WithMultipleTestEnvironments/utils/Module1JsonHelper.ts';
-import { TestData } from '../../POM_WithMultipleTestEnvironments/interface/Module1TestDataInterface.ts';
+import { loadTestData } from '../../POM_WithMultipleTestEnvironments/utils/Module1JsonHelper';
+import { TestData } from '../../POM_WithMultipleTestEnvironments/interface/Module1TestDataInterface';
 
 export const test = base.extend<{
     saveLogs : void; 

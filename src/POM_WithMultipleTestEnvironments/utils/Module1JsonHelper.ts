@@ -1,6 +1,6 @@
 import path from 'path';
 import fs from 'fs';
-import { TestData } from '../../POM_WithMultipleTestEnvironments/interface/Module1TestDataInterface.ts';
+import { TestData } from '../../POM_WithMultipleTestEnvironments/interface/Module1TestDataInterface';
 
 export async function loadTestData() {
  

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import path, { dirname } from 'path'
 import * as Excel from 'xlsx';
-import { readExcelFile1 } from '../../src/utils/ReadWriteExcel.ts';
+import { readExcelFile1 } from '../../src/utils/ReadWriteExcel';
 
 const filePath = path.join(__dirname,'../../test-data/QA/Trailtestdata.xlsx');
 const { records, workbookType, sheetName} = readExcelFile1(filePath);
