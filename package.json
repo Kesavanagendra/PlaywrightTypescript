@@ -4,9 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "regression": "playwright test --grep @regression",
-    "smoke": "playwright test --grep @smoke",
-    "smoke-regression": "playwright test --grep \"(?=.*@smoke)(?=.*@regression)\""
+    "regression": "playwright test --grep \"@Regression testing\"",
+    "smoke": "playwright test --grep \"@Smoke testing\"",
+    "smoke-regression": "playwright test --grep \"(?=.*@Smoke testing)(?=.*@Regression testing)\""
   },
   "keywords": [],
   "author": "",
