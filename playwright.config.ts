@@ -22,15 +22,15 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : 1,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
- /* reporter: [
+  // reporter: 'html',
+ reporter: [
             ['html'],
-            // ['list'],
-            // ['dot'],
-            // ['json' , {outputFile : 'JSON-TestReport.json'}],
-            // ['junit' , {outputFile : 'junit-TestReport.xml'}],
+           // ['list'],
+           //  ['dot'],
+            ['json' , {outputFile : 'JSON-TestReport.json'}],
+            ['junit' , {outputFile : 'junit-TestReport.xml'}],
             ['allure-playwright'],
-  ],*/
+  ],
 
   /* Below one is the custom test case timeout manually added by me on globally.*/
   timeout : 240000,
