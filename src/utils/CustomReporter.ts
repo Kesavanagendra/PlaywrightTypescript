@@ -138,11 +138,11 @@ class CustomReporter implements Reporter {
         const totalTests = suite.allTests().length;
 
         console.log('\n╔════════════════════════════════════════════════════════════════╗');
-        console.log('║        🎭 PLAYWRIGHT AUTOMATION - OPENCART         ║');
+        console.log('║         PLAYWRIGHT AUTOMATION         ║');
         console.log('╠════════════════════════════════════════════════════════════════╣');
-        console.log(`║  📅 Started: ${this.startTime.toLocaleString().padEnd(47)}║`);
-        console.log(`║  📊 Total Tests: ${String(totalTests).padEnd(44)}║`);
-        console.log(`║  🌐 Environment: ${(process.env.TEST_ENV || 'QA').padEnd(44)}║`);
+        console.log(`║  Started: ${this.startTime.toLocaleString().padEnd(47)}║`);
+        console.log(`║  Total Tests: ${String(totalTests).padEnd(44)}║`);
+        console.log(`║  Environment: ${(process.env.TEST_ENV || 'QA').padEnd(44)}║`);
         console.log('╚════════════════════════════════════════════════════════════════╝\n');
 
         this.initializeLiveReport();
@@ -154,7 +154,7 @@ class CustomReporter implements Reporter {
             fs.mkdirSync(reportDir, { recursive: true });
         }
         this.updateReportRealTime();
-        console.log(`📡 Real-time report: ${this.outputFile}`);
+        console.log(`Real-time report: ${this.outputFile}`);
     }
 
     onTestBegin(test: TestCase): void {
@@ -164,9 +164,9 @@ class CustomReporter implements Reporter {
         this.testCounter++;
 
         const testFile = test.location.file.split('/').pop() || '';
-        console.log(`\n▶️  STARTING: ${test.title}`);
-        console.log(`   📁 File: ${testFile}`);
-        console.log(`   📍 Suite: ${test.parent.title}`);
+        console.log(`\n STARTING: ${test.title}`);
+        console.log(`   File: ${testFile}`);
+        console.log(`   Suite: ${test.parent.title}`);
         console.log('   ─────────────────────────────────────────────────────');
 
         const describePath: string[] = [];
@@ -196,7 +196,7 @@ class CustomReporter implements Reporter {
 
     onStepBegin(_test: TestCase, _result: TestResult, step: TestStep): void {
         if (step.category === 'test.step') {
-            console.log(`   ⏳ ${step.title}...`);
+            console.log(`   ${step.title}...`);
         }
     }
 
@@ -265,9 +265,9 @@ class CustomReporter implements Reporter {
         console.log('   ─────────────────────────────────────────────────────');
         console.log(`   ${statusIcon} RESULT: ${status.toUpperCase()} | Duration: ${testTime}`);
         if (result.error) {
-            console.log(`   ⚠️  Error: ${result.error.message?.substring(0, 80)}...`);
+            console.log(`   Error: ${result.error.message?.substring(0, 80)}...`);
         }
-        console.log(`\n   📊 Running Total: ✅ ${this.suiteStats.passed} | ❌ ${this.suiteStats.failed} | ⏭️ ${this.suiteStats.skipped}`);
+        console.log(`\n   Running Total: ${this.suiteStats.passed} | ${this.suiteStats.failed} | ${this.suiteStats.skipped}`);
 
         const currentTestSteps = this.testStepsMap.get(test.id) || [];
         this.associateLogsWithSteps(test, result, currentTestSteps);
@@ -425,7 +425,7 @@ class CustomReporter implements Reporter {
             const html = this.generateHTMLRealTime();
             fs.writeFileSync(this.outputFile, html);
         } catch (error) {
-            console.error('❌ Real-time report update failed:', error);
+            console.error('Real-time report update failed:', error);
         }
     }
 
@@ -454,20 +454,20 @@ class CustomReporter implements Reporter {
             : '0';
 
         console.log('\n╔════════════════════════════════════════════════════════════════╗');
-        console.log('║                    📊 FINAL TEST SUMMARY                        ║');
+        console.log('║                    FINAL TEST SUMMARY                        ║');
         console.log('╠════════════════════════════════════════════════════════════════╣');
-        console.log(`║  ✅ Passed:  ${String(this.suiteStats.passed).padEnd(49)}║`);
-        console.log(`║  ❌ Failed:  ${String(this.suiteStats.failed).padEnd(49)}║`);
-        console.log(`║  ⏭️  Skipped: ${String(this.suiteStats.skipped).padEnd(49)}║`);
-        console.log(`║  📊 Total:   ${String(this.suiteStats.total).padEnd(49)}║`);
+        console.log(`║  Passed:  ${String(this.suiteStats.passed).padEnd(49)}║`);
+        console.log(`║  Failed:  ${String(this.suiteStats.failed).padEnd(49)}║`);
+        console.log(`║  Skipped: ${String(this.suiteStats.skipped).padEnd(49)}║`);
+        console.log(`║  Total:   ${String(this.suiteStats.total).padEnd(49)}║`);
         console.log('╠════════════════════════════════════════════════════════════════╣');
-        console.log(`║  ⏱️  Duration: ${duration.padEnd(47)}║`);
-        console.log(`║  📈 Pass Rate: ${(passRate + '%').padEnd(47)}║`);
+        console.log(`║  Duration: ${duration.padEnd(47)}║`);
+        console.log(`║  Pass Rate: ${(passRate + '%').padEnd(47)}║`);
         console.log('╚════════════════════════════════════════════════════════════════╝');
 
-        console.log('\n📊 Generating Custom Playwright HTML Report...');
+        console.log('\n Generating Custom Playwright HTML Report...');
         await this.generateReport();
-        console.log(`✅ Report generated: ${this.outputFile}`);
+        console.log(`Report generated: ${this.outputFile}`);
     }
 
     private formatTime(date: Date): string {
