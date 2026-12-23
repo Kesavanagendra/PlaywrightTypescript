@@ -14,6 +14,144 @@ Pipeline Stages:
 
 */
 
+
+// Using command prompt for pipeline project
+
+pipeline {
+
+  agent {
+    label 'Playwright_Agent'
+  }
+  
+  tools {
+    git 'Default'
+  }
+
+  options { 
+      timestamps() 
+      disableConcurrentBuilds()   // Prevents multiple builds from running simultaneously.
+      skipDefaultCheckout()         // Prevents Jenkins from automatically checking out the repository.
+
+        buildDiscarder(logRotator(    // Controls how many previous builds and archived reports Jenkins retains
+            numToKeepStr: '20',
+            artifactNumToKeepStr: '20'
+        ))
+  }
+  parameters {
+    choice(
+      name: 'TEST_SUITE',
+      choices: ['smoke', 'regression', 'smoke-regression', 'E2E'],
+      description: 'Select the test suite to run'
+    )
+    choice(
+      name: 'BROWSER',
+      choices: ['Google Chrome', 'firefox', 'webkit'],
+      description: 'Select the browser for tests'
+    )
+    choice(
+      name: 'MODE',
+      choices: ['headless', 'headed'],
+      description: 'Run tests in headless or headed mode'
+    )
+  }
+  environment {
+    NODE_ENV = 'test'
+    CI = '1'
+  }
+  stages {
+      stage('Clean previous build reports'){
+         steps{
+    	   bat '''
+        		if exist custom-report rmdir /S /q custom-report
+        		if exist allure-results rmdir /S /q allure-results
+        		
+        		mkdir custom-report
+                mkdir allure-results
+              '''
+	    }
+    }
+    stage('Install Dependencies') {
+      steps {
+         bat 'npm ci'
+      }
+    }
+    stage('Install Playwright Browsers & Dependencies') {
+      steps {
+        bat 'npx playwright install --with-deps'
+       // bat 'Copy-Item .env.example .env -ErrorAction SilentlyContinue'
+      }
+    }
+    
+    stage('Run Playwright Tests') {
+      steps {
+        script {
+          def suite = params.TEST_SUITE
+          def browserFlag = "--project=\"${params.BROWSER}\""
+          def modeFlag = params.MODE == 'headed' ? '--headed' : ''
+          bat "npm run ${suite} -- ${browserFlag} ${modeFlag}"
+        }
+      }
+    }
+  }
+  post {
+    always {
+      archiveArtifacts artifacts: 'playwright-report/**,custom-report/**,allure-results/**', allowEmptyArchive: true
+      junit testResults: 'junit-TestReport.xml', allowEmptyResults: true
+      allure includeProperties: false, results: [[path: 'allure-results']]
+      publishHTML([
+        allowMissing: true,
+        alwaysLinkToLastBuild: true,
+        keepAll: true,
+        reportDir: 'playwright-report/',
+        reportFiles: 'index.html',
+        reportName: 'PlaywrightHTMLReport'
+      ])
+      publishHTML([
+        allowMissing: true,
+        alwaysLinkToLastBuild: true,
+        keepAll: true,
+        reportDir: 'custom-report',
+        reportFiles: '*.html',
+        reportName: 'CustomTestReport'
+      ])
+      /*emailext(
+        subject: "Jenkins Build: ${env.JOB_NAME} #${env.BUILD_NUMBER} - ${currentBuild.currentResult}",
+        body: """
+            <h2>Playwright Test Execution Report</h2>
+            <p><b>Job:</b> ${env.JOB_NAME}</p>
+            <p><b>Build:</b> #${env.BUILD_NUMBER}</p>
+            <p><b>Status:</b> ${currentBuild.currentResult}</p>
+            <p><b>Test Suite:</b> ${params.TEST_SUITE}</p>
+            <p><b>Browser:</b> ${params.BROWSER}</p>
+            <p>
+              <a href="${env.BUILD_URL}">Open Jenkins Build</a> |
+              <a href="${env.BUILD_URL}Playwright_20HTML_20Report">Open Playwright HTML Report</a> |
+              <a href="${env.BUILD_URL}Custom_20Test_20Report">Open Custom Report</a>
+            </p>
+        """,
+        to: "RECIVER_EMAIL_ADDRESS", //Replace with the recipient's email address
+        from: "SENDER_EMAIL_ADDRESS", //Replace with the sender's email address
+        replyTo: "RECIVER_EMAIL_ADDRESS",  //Replace with the recipient's email address
+        mimeType: "text/html" //Defines the format of the email body. text/html allows HTML formatting (tables, colors, bold text, links, etc.).
+      )*/
+    }
+    success {
+        echo '==========================================='
+        echo 'BUILD SUCCESSFUL!'
+        echo '==========================================='
+    }
+
+    failure {
+        echo '==========================================='
+        echo 'BUILD FAILED!'
+        echo '==========================================='
+    }
+  }
+}
+
+
+// Using powershell for pipeline project
+/*
 pipeline {
 
   agent {
@@ -96,7 +234,7 @@ pipeline {
         reportFiles: '*.html',
         reportName: 'Custom Test Report'
       ])
-      /*emailext(
+      emailext(
         subject: "Jenkins Build: ${env.JOB_NAME} #${env.BUILD_NUMBER} - ${currentBuild.currentResult}",
         body: """
             <h2>Playwright Test Execution Report</h2>
@@ -115,7 +253,7 @@ pipeline {
         from: "SENDER_EMAIL_ADDRESS", //Replace with the sender's email address
         replyTo: "RECIVER_EMAIL_ADDRESS",  //Replace with the recipient's email address
         mimeType: "text/html" //Defines the format of the email body. text/html allows HTML formatting (tables, colors, bold text, links, etc.).
-      )*/
+      )
     }
     success {
       script {
@@ -123,4 +261,4 @@ pipeline {
       }
     }
   }
-}
+}*/
