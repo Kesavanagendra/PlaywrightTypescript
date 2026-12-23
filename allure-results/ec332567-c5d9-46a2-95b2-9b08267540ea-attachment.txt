@@ -1,2 +1,0 @@
-=======Dialog type is prompt=======
-popup info:- What is your tool of choice?

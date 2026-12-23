@@ -1,2 +1,0 @@
-=======Dialog type is confirm=======
-popup info:- Are you sure?
