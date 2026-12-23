@@ -29,6 +29,7 @@ export default defineConfig({
            //  ['dot'],
             ['json' , {outputFile : 'JSON-TestReport.json'}],
             ['junit' , {outputFile : 'junit-TestReport.xml'}],
+            ['./utils/CustomReporter.ts'],
             ['allure-playwright'],
   ],
 
