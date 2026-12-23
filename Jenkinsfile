@@ -92,7 +92,7 @@ pipeline {
         allowMissing: true,
         alwaysLinkToLastBuild: true,
         keepAll: true,
-        reportDir: 'custom-report',
+        reportDir: 'custom-report/',
         reportFiles: '*.html',
         reportName: 'Custom Test Report'
       ])
