@@ -1,5 +1,101 @@
 #To run manually: go to your repo → Actions → Playwright Tests → Run workflow → choose your parameters → Run.
 
+# name: 🎭 Playwright Tests
+
+# on:
+#   push:
+#     branches: [main]
+#   pull_request:
+#     branches: [main]
+#   workflow_dispatch:
+#     inputs:
+#       test_suite:
+#         description: "Select test suite"
+#         type: choice
+#         options:
+#           - smoke
+#           - regression
+#           - smoke-regression
+#           - e2e
+#         default: "smoke-regression"
+#       browser:
+#         description: "Select browser"
+#         type: choice
+#         options:
+#           - Google Chrome
+#           - firefox
+#           - webkit
+#         default: "Google Chrome"
+#       mode:
+#         description: "Run mode"
+#         type: choice
+#         options:
+#           - headless
+#           - headed
+#         default: "headed"
+
+# jobs:
+#   test:
+#     timeout-minutes: 60
+#     runs-on: windows-latest
+
+#     steps:
+#       - name: 📥 Checkout Repository
+#         uses: actions/checkout@v4
+
+#       - name: 🟢 Set up Node.js
+#         uses: actions/setup-node@v4
+#         with:
+#           node-version: lts/*
+
+#       - name: 📦 Install Dependencies
+#         run: npm ci
+
+#       - name: 🎭 Install Playwright Browsers
+#         run: npx playwright install chrome
+
+# #      - name: ⚙️ Create .env File
+# #        run: Copy-Item .env.example .env
+
+#       - name: 🧪 Run Playwright Tests
+#         run: |
+#           $suite = "${{ github.event.inputs.test_suite || 'smoke' }}"
+#           $browser = "${{ github.event.inputs.browser || 'Google Chrome' }}"
+#           $mode = "${{ github.event.inputs.mode || 'headed' }}"
+#           $tag = $suite -replace 'test:', ''
+#           $browserFlag = "--project=$browser"
+#           $modeFlag = if ($mode -eq 'headed') { '--headed' } else { '' }
+#           npx playwright test --grep "@$tag" $browserFlag $modeFlag
+#         env:
+#           CI: "1"
+
+#       - name: 📊 Upload Playwright HTML Report
+#         if: always()
+#         uses: actions/upload-artifact@v4
+#         with:
+#           name: playwright-report
+#           path: playwright-report/
+#           retention-days: 30
+
+#       - name: 📋 Upload Custom Report
+#         if: always()
+#         uses: actions/upload-artifact@v4
+#         with:
+#           name: custom-report
+#           path: custom-report/
+#           retention-days: 30
+
+#       - name: 📈 Upload Allure Results
+#         if: always()
+#         uses: actions/upload-artifact@v4
+#         with:
+#           name: allure-results
+#           path: allure-results/
+#           retention-days: 30
+
+
+
+
 name: 🎭 Playwright Tests
 
 on:
@@ -49,24 +145,38 @@ jobs:
           node-version: lts/*
 
       - name: 📦 Install Dependencies
+	      shell: cmd
         run: npm ci
 
       - name: 🎭 Install Playwright Browsers
+	      shell: cmd
+	      timeout-minutes: 10
         run: npx playwright install chrome
 
 #      - name: ⚙️ Create .env File
 #        run: Copy-Item .env.example .env
 
       - name: 🧪 Run Playwright Tests
+	      shell: cmd
         run: |
-          $suite = "${{ github.event.inputs.test_suite || 'smoke' }}"
-          $browser = "${{ github.event.inputs.browser || 'Google Chrome' }}"
-          $mode = "${{ github.event.inputs.mode || 'headed' }}"
-          $tag = $suite -replace 'test:', ''
-          $browserFlag = "--project=$browser"
-          $modeFlag = if ($mode -eq 'headed') { '--headed' } else { '' }
-          npx playwright test --grep "@$tag" $browserFlag $modeFlag
-        env:
+          set "SUITE=${{ inputs.test_suite || 'test:e2e' }}"
+      	  set "BROWSER=${{ inputs.browser || 'chromium' }}"
+      	  set "MODE=${{ inputs.mode || 'headless' }}"
+
+      	  if "%SUITE%"=="test:master" set "TAG=master"
+      	  if "%SUITE%"=="test:sanity" set "TAG=sanity"
+      	  if "%SUITE%"=="test:regression" set "TAG=regression"
+       	  if "%SUITE%"=="test:e2e" set "TAG=e2e"
+      	  if "%SUITE%"=="test:api" set "TAG=api"
+      	  if "%SUITE%"=="test:web" set "TAG=web"
+      	  if "%SUITE%"=="test:datadriven" set "TAG=datadriven"
+
+      	  if "%MODE%"=="headed" (
+        	npx playwright test --grep "@%TAG%" --project=%BROWSER% --headed --output=test-results
+      	  ) else (
+        	npx playwright test --grep "@%TAG%" --project=%BROWSER% --output=test-results
+      	  )
+         env:
           CI: "1"
 
       - name: 📊 Upload Playwright HTML Report
