@@ -154,12 +154,14 @@ jobs:
       - name: 🔍 Check Chrome Installation
         shell: cmd
         run: |
-          where chrome
+          echo Checking Google Chrome...
+
           if exist "C:\Program Files\Google\Chrome\Application\chrome.exe" (
             echo Chrome exists in Program Files
-          )
-          if exist "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" (
-            echo Chrome exists in Program Files x86
+            "C:\Program Files\Google\Chrome\Application\chrome.exe" --version
+          ) else (
+            echo Chrome not found
+            exit /b 1
           )
 
       - name: 🎭 Install Playwright Chrome
