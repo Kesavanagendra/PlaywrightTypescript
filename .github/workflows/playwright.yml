@@ -163,13 +163,18 @@ jobs:
           )
 
       - name: 🎭 Install Playwright Chrome
-        shell: cmd
-        timeout-minutes: 15
+        shell: pwsh
+        timeout-minutes: 20
         run: |
-          echo Installing Chrome for Playwright...
-          set DEBUG=pw:install
+          Write-Host "Starting Chrome installation..."
+          $env:DEBUG = "pw:install"
           npx playwright install chrome
-          echo Chrome installation completed.
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Chrome installation failed"
+          }
+
+          Write-Host "Chrome installation completed successfully."
 
       # - name: ⚙️ Create .env File
       #   run: Copy-Item .env.example .env
