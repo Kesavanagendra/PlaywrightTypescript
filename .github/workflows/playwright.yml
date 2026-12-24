@@ -151,9 +151,25 @@ jobs:
         shell: cmd
         run: npm ci
 
-      - name: 🎭 Install Playwright Browsers
+      - name: 🔍 Check Chrome Installation
         shell: cmd
-        run: npx playwright install chrome
+        run: |
+          where chrome
+          if exist "C:\Program Files\Google\Chrome\Application\chrome.exe" (
+            echo Chrome exists in Program Files
+          )
+          if exist "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" (
+            echo Chrome exists in Program Files x86
+          )
+
+      - name: 🎭 Install Playwright Chrome
+        shell: cmd
+        timeout-minutes: 15
+        run: |
+          echo Installing Chrome for Playwright...
+          set DEBUG=pw:install
+          npx playwright install chrome
+          echo Chrome installation completed.
 
       # - name: ⚙️ Create .env File
       #   run: Copy-Item .env.example .env
