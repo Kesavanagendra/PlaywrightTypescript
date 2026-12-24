@@ -95,7 +95,6 @@
 
 
 
-
 name: 🎭 Playwright Tests
 
 on:
@@ -128,7 +127,7 @@ on:
         options:
           - headless
           - headed
-        default: "headed"
+        default: "headless"
 
 jobs:
   test:
@@ -145,38 +144,35 @@ jobs:
           node-version: lts/*
 
       - name: 📦 Install Dependencies
-	      shell: cmd
+	shell: cmd
         run: npm ci
 
       - name: 🎭 Install Playwright Browsers
-	      shell: cmd
-	      timeout-minutes: 10
+	shell: cmd
         run: npx playwright install chrome
 
 #      - name: ⚙️ Create .env File
 #        run: Copy-Item .env.example .env
 
       - name: 🧪 Run Playwright Tests
-	      shell: cmd
+	shell: cmd
         run: |
-          set "SUITE=${{ inputs.test_suite || 'test:e2e' }}"
-      	  set "BROWSER=${{ inputs.browser || 'chromium' }}"
-      	  set "MODE=${{ inputs.mode || 'headless' }}"
+      set "SUITE=${{ inputs.test_suite || 'smoke-regression' }}"
+      set "BROWSER=${{ inputs.browser || 'Google Chrome' }}"
+      set "MODE=${{ inputs.mode || 'headless' }}"
 
-      	  if "%SUITE%"=="test:master" set "TAG=master"
-      	  if "%SUITE%"=="test:sanity" set "TAG=sanity"
-      	  if "%SUITE%"=="test:regression" set "TAG=regression"
-       	  if "%SUITE%"=="test:e2e" set "TAG=e2e"
-      	  if "%SUITE%"=="test:api" set "TAG=api"
-      	  if "%SUITE%"=="test:web" set "TAG=web"
-      	  if "%SUITE%"=="test:datadriven" set "TAG=datadriven"
+      if "%SUITE%"=="smoke" set "TAG=smoke"
+      if "%SUITE%"=="regression" set "TAG=regression"
+      if "%SUITE%"=="smoke-regression" set "TAG=smoke-regression"
+      if "%SUITE%"=="e2e" set "TAG=e2e"
+     
 
-      	  if "%MODE%"=="headed" (
-        	npx playwright test --grep "@%TAG%" --project=%BROWSER% --headed --output=test-results
-      	  ) else (
-        	npx playwright test --grep "@%TAG%" --project=%BROWSER% --output=test-results
-      	  )
-         env:
+      if "%MODE%"=="headed" (
+        npx playwright test --grep "@%TAG%" --project=%BROWSER% --headed --output=test-results
+      ) else (
+        npx playwright test --grep "@%TAG%" --project=%BROWSER% --output=test-results
+      )
+        env:
           CI: "1"
 
       - name: 📊 Upload Playwright HTML Report
