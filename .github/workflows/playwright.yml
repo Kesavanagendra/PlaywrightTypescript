@@ -52,7 +52,7 @@ jobs:
         run: npm ci
 
       - name: 🎭 Install Playwright Browsers
-        run: npx playwright install Chrome
+        run: npx playwright install chrome
 
 #      - name: ⚙️ Create .env File
 #        run: Copy-Item .env.example .env
