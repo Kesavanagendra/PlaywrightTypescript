@@ -8,5 +8,5 @@ node_modules/
 /playwright/.auth/
 /allure-results/
 /custom-report/
-/JSON-TestReport.json/
-/junit-TestReport.xml/
+/JSON-TestReport.json
+/junit-TestReport.xml
