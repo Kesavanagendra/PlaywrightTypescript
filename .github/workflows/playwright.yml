@@ -1,5 +1,7 @@
 #To run manually: go to your repo → Actions → Playwright Tests → Run workflow → choose your parameters → Run..
 
+##==============================================================================================================================
+### using Powershell prompts
 # name: 🎭 Playwright Tests
 
 # on:
@@ -93,7 +95,15 @@
 #           path: allure-results/
 #           retention-days: 30
 
+##==============================================================================================================================
 
+
+
+
+
+##==============================================================================================================================
+
+### using Command batch prompts
 
 name: 🎭 Playwright Tests
 
@@ -180,22 +190,6 @@ jobs:
               throw "Google Chrome is not installed on this runner."
           }
 
-      - name: 🔍 Verify Google Chrome Installation
-        shell: pwsh
-        run: |
-          $chromePath = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-
-          if (Test-Path $chromePath) {
-              Write-Host "Google Chrome is installed."
-              Write-Host "Chrome Path: $chromePath"
-
-              & $chromePath --version
-          }
-          else {
-              Write-Error "Google Chrome installation not found!"
-              exit 1
-          }
-
       - name: 🔍 Check Playwright Browser Path
         shell: pwsh
         run: |
@@ -264,3 +258,6 @@ jobs:
           name: allure-results
           path: allure-results/
           retention-days: 30
+
+
+##==============================================================================================================================
