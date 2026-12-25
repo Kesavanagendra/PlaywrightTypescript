@@ -151,22 +151,41 @@ jobs:
         shell: cmd
         run: npm ci
 
-      - name: 🔍 Check Chrome Installation
-        shell: cmd
+      - name: 🔍 Check Playwright Browser Path
+        shell: pwsh
         run: |
-          echo Checking Google Chrome...
+          Write-Host "Browser path:"
+          npx playwright install --list
 
-          if exist "C:\Program Files\Google\Chrome\Application\chrome.exe" (
-            echo Chrome exists in Program Files
-            "C:\Program Files\Google\Chrome\Application\chrome.exe" --version
-          ) else (
-            echo Chrome not found
-            exit /b 1
-          )
+          Write-Host "User profile:"
+          echo $env:USERPROFILE
+
+          Write-Host "Local App Data:"
+          echo $env:LOCALAPPDATA
+
+      - name: 🔍 Check Chrome Installation
+        shell: pwsh
+        run: |
+          Get-ChildItem "C:\Program Files\Google\Chrome\Application" -Filter "chrome.exe" -Recurse -ErrorAction SilentlyContinue |
+            Select-Object -ExpandProperty FullName
+
+      # - name: 🔍 Check Chrome Installation
+      #   shell: cmd
+      #   run: |
+      #     echo Checking Google Chrome...
+
+
+      #     if exist "C:\Program Files\Google\Chrome\Application\chrome.exe" (
+      #       echo Chrome exists in Program Files
+      #       "C:\Program Files\Google\Chrome\Application\chrome.exe" --version
+      #     ) else (
+      #       echo Chrome not found
+      #       exit /b 1
+      #     )
 
       - name: 🎭 Install Playwright Chrome
         shell: pwsh
-        timeout-minutes: 20
+        timeout-minutes: 10
         run: |
           Write-Host "Starting Chrome installation..."
           $env:DEBUG = "pw:install"
