@@ -151,51 +151,58 @@ jobs:
         shell: cmd
         run: npm ci
 
-      - name: 🔍 Check Playwright Browser Path
-        shell: pwsh
-        run: |
-          Write-Host "Browser path:"
-          npx playwright install --list
-
-          Write-Host "User profile:"
-          echo $env:USERPROFILE
-
-          Write-Host "Local App Data:"
-          echo $env:LOCALAPPDATA
-
-      - name: 🔍 Check Chrome Installation
-        shell: pwsh
-        run: |
-          Get-ChildItem "C:\Program Files\Google\Chrome\Application" -Filter "chrome.exe" -Recurse -ErrorAction SilentlyContinue |
-            Select-Object -ExpandProperty FullName
-
-      # - name: 🔍 Check Chrome Installation
-      #   shell: cmd
-      #   run: |
-      #     echo Checking Google Chrome...
-
-
-      #     if exist "C:\Program Files\Google\Chrome\Application\chrome.exe" (
-      #       echo Chrome exists in Program Files
-      #       "C:\Program Files\Google\Chrome\Application\chrome.exe" --version
-      #     ) else (
-      #       echo Chrome not found
-      #       exit /b 1
-      #     )
-
       - name: 🎭 Install Playwright Chrome
         shell: pwsh
-        timeout-minutes: 10
+        timeout-minutes: 5
         run: |
           Write-Host "Starting Chrome installation..."
+
           $env:DEBUG = "pw:install"
           npx playwright install chrome
 
           if ($LASTEXITCODE -ne 0) {
-            throw "Chrome installation failed"
+              throw "Chrome installation failed with exit code $LASTEXITCODE"
           }
 
           Write-Host "Chrome installation completed successfully."
+
+      - name: 🔍 Verify Google Chrome Installation
+        shell: pwsh
+        run: |
+          $chromePath = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+
+          if (Test-Path $chromePath) {
+              Write-Host "Google Chrome is installed."
+              Write-Host "Chrome Path: $chromePath"
+
+              & $chromePath --version
+          }
+          else {
+              Write-Error "Google Chrome installation not found!"
+              exit 1
+          }
+
+      - name: 🔍 Check Playwright Browser Path
+        shell: pwsh
+        run: |
+          Write-Host "User profile:"
+          Write-Host $env:USERPROFILE
+
+          Write-Host "Local App Data:"
+          Write-Host $env:LOCALAPPDATA
+
+          Write-Host "Playwright Browser Directory:"
+
+          $browserPath = Join-Path $env:LOCALAPPDATA "ms-playwright"
+
+          if (Test-Path $browserPath) {
+              Get-ChildItem $browserPath -Force
+          }
+          else {
+              Write-Host "Playwright browser directory does not exist."
+          }
+
+          Write-Host "Chrome installation verification completed."
 
       # - name: ⚙️ Create .env File
       #   run: Copy-Item .env.example .env
