@@ -114,7 +114,7 @@ on:
           - regression
           - smoke-regression
           - e2e
-        default: "smoke-regression"
+        default: "smoke"
 
       browser:
         description: "Select browser"
@@ -131,7 +131,7 @@ on:
         options:
           - headless
           - headed
-        default: "headless"
+        default: "headed"
 
 jobs:
   test:
@@ -224,13 +224,13 @@ jobs:
       - name: 🧪 Run Playwright Tests
         shell: cmd
         run: |
-          set "SUITE=${{ inputs.test_suite || 'smoke-regression' }}"
+          set "SUITE=${{ inputs.test_suite || 'Smoke testing' }}"
           set "BROWSER=${{ inputs.browser || 'Google Chrome' }}"
-          set "MODE=${{ inputs.mode || 'headless' }}"
+          set "MODE=${{ inputs.mode || 'headed' }}"
 
-          if "%SUITE%"=="smoke" set "TAG=smoke"
-          if "%SUITE%"=="regression" set "TAG=regression"
-          if "%SUITE%"=="smoke-regression" set "TAG=smoke-regression"
+          if "%SUITE%"=="smoke" set "TAG=Smoke testing"
+          if "%SUITE%"=="regression" set "TAG=Regression testing"
+          if "%SUITE%"=="smoke-regression" set "TAG=(?=.*Smoke testing)(?=.*Regression testing)"
           if "%SUITE%"=="e2e" set "TAG=e2e"
 
           if "%MODE%"=="headed" (
