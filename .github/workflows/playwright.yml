@@ -236,7 +236,7 @@ jobs:
           if "%MODE%"=="headed" (
             npx playwright test --grep "@%TAG%" --project="%BROWSER%" --headed --output=test-results
           ) else (
-            npx playwright test --grep "@%TAG%" --project=%BROWSER% --output=test-results
+            npx playwright test --grep "@%TAG%" --project="%BROWSER%" --output=test-results
           )
         env:
           CI: "1"
