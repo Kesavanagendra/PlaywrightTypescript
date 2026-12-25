@@ -151,20 +151,34 @@ jobs:
         shell: cmd
         run: npm ci
 
-      - name: 🎭 Install Playwright Chrome
+      # - name: 🎭 Install Playwright Chrome
+      #   shell: pwsh
+      #   timeout-minutes: 5
+      #   run: |
+      #     Write-Host "Starting Chrome installation..."
+
+      #     $env:DEBUG = "pw:install"
+      #     npx playwright install chrome
+
+      #     if ($LASTEXITCODE -ne 0) {
+      #         throw "Chrome installation failed with exit code $LASTEXITCODE"
+      #     }
+
+      #     Write-Host "Chrome installation completed successfully."
+
+      - name: 🔍 Verify Existing Google Chrome
         shell: pwsh
-        timeout-minutes: 5
         run: |
-          Write-Host "Starting Chrome installation..."
+          $chromePath = "C:\Program Files\Google\Chrome\Application\chrome.exe"
 
-          $env:DEBUG = "pw:install"
-          npx playwright install chrome
+          if (Test-Path $chromePath) {
+              Write-Host "Google Chrome found!"
 
-          if ($LASTEXITCODE -ne 0) {
-              throw "Chrome installation failed with exit code $LASTEXITCODE"
+              & $chromePath --version
           }
-
-          Write-Host "Chrome installation completed successfully."
+          else {
+              throw "Google Chrome is not installed on this runner."
+          }
 
       - name: 🔍 Verify Google Chrome Installation
         shell: pwsh
