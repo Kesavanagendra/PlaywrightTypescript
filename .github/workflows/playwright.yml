@@ -2,6 +2,8 @@
 
 ##==============================================================================================================================
 ### using Powershell prompts
+
+
 # name: 🎭 Playwright Tests
 
 # on:
@@ -104,6 +106,7 @@
 ##==============================================================================================================================
 
 ### using Command batch prompts
+
 
 name: 🎭 Playwright Tests
 
@@ -213,7 +216,7 @@ jobs:
           Write-Host "Chrome installation verification completed."
 
       # - name: ⚙️ Create .env File
-      #   run: Copy-Item .env.example .env
+      #   run: copy /Y .env.example .env
 
       - name: 🧪 Run Playwright Tests
         shell: cmd
